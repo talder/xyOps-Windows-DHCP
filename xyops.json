@@ -1,0 +1,272 @@
+{
+	"type": "xypdf",
+	"description": "xyOps Portable Data Object",
+	"version": "1.0",
+	"xyops": "1.0.3",
+	"items": [
+		{
+			"type": "plugin",
+			"data": {
+				"id": "dhcp1windhcp00001",
+				"title": "Windows DHCP",
+				"enabled": true,
+				"type": "event",
+				"command": "pwsh",
+				"scriptFile": "dhcp.ps1",
+				"groups": [],
+				"format": "",
+				"params": [
+					{
+						"id": "tool",
+						"title": "Tool",
+						"type": "toolset",
+						"caption": "Select the DHCP management operation to perform.",
+						"locked": false,
+						"data": {
+							"tools": [
+								{
+									"id": "listScopes",
+									"title": "List All Scopes",
+									"description": "List all DHCP scopes with statistics including active leases, free addresses, and usage percentage.",
+									"fields": [
+										{
+											"id": "includeStatistics",
+											"title": "Include Statistics",
+											"type": "checkbox",
+											"value": true,
+											"caption": "Include scope statistics (active leases, free addresses, usage percentage)."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "listLeases",
+									"title": "List All Leases",
+									"description": "List all DHCP leases across all scopes with filtering options.",
+									"fields": [
+										{
+											"id": "leaseState",
+											"title": "Lease State",
+											"type": "select",
+											"value": "All [ALL], Active [Active], Inactive [Inactive], Expired [Expired], Reserved [Reserved]",
+											"caption": "Filter leases by state."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "listLeasesPerScope",
+									"title": "List Leases Per Scope",
+									"description": "List all DHCP leases for a specific scope.",
+									"fields": [
+										{
+											"id": "scopeId",
+											"title": "Scope ID",
+											"type": "text",
+											"value": "",
+											"caption": "Scope ID (subnet address, e.g., 192.168.1.0)."
+										},
+										{
+											"id": "leaseState",
+											"title": "Lease State",
+											"type": "select",
+											"value": "All [ALL], Active [Active], Inactive [Inactive], Expired [Expired], Reserved [Reserved]",
+											"caption": "Filter leases by state."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "addReservation",
+									"title": "Add DHCP Reservation",
+									"description": "Create a new DHCP reservation in a scope. Validates that the IP address is not already reserved.",
+									"fields": [
+										{
+											"id": "scopeId",
+											"title": "Scope ID",
+											"type": "text",
+											"value": "",
+											"caption": "Scope ID (subnet address, e.g., 192.168.1.0)."
+										},
+										{
+											"id": "ipAddress",
+											"title": "IP Address",
+											"type": "text",
+											"value": "",
+											"caption": "IPv4 address to reserve (e.g., 192.168.1.100)."
+										},
+										{
+											"id": "macAddress",
+											"title": "MAC Address",
+											"type": "text",
+											"value": "",
+											"caption": "MAC address of the client (e.g., 00-50-56-C0-00-08 or 00:50:56:C0:00:08)."
+										},
+										{
+											"id": "clientName",
+											"title": "Client Name",
+											"type": "text",
+											"value": "",
+											"caption": "Hostname or client identifier (e.g., WORKSTATION01)."
+										},
+										{
+											"id": "description",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Optional description for the reservation."
+										},
+										{
+											"id": "reservationType",
+											"title": "Reservation Type",
+											"type": "select",
+											"value": "Both — DHCP and BOOTP [Both], DHCP only [Dhcp], BOOTP only [Bootp]",
+											"caption": "Type of reservation to create."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "updateReservation",
+									"title": "Update Reservation MAC Address",
+									"description": "Update the MAC address for an existing DHCP reservation.",
+									"fields": [
+										{
+											"id": "scopeId",
+											"title": "Scope ID",
+											"type": "text",
+											"value": "",
+											"caption": "Scope ID (subnet address, e.g., 192.168.1.0)."
+										},
+										{
+											"id": "ipAddress",
+											"title": "IP Address",
+											"type": "text",
+											"value": "",
+											"caption": "IPv4 address of the reservation to update (e.g., 192.168.1.100)."
+										},
+										{
+											"id": "newMacAddress",
+											"title": "New MAC Address",
+											"type": "text",
+											"value": "",
+											"caption": "New MAC address for the reservation (e.g., 00-50-56-C0-00-08 or 00:50:56:C0:00:08)."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "removeReservation",
+									"title": "Remove DHCP Reservation",
+									"description": "Remove an existing DHCP reservation from a scope.",
+									"fields": [
+										{
+											"id": "scopeId",
+											"title": "Scope ID",
+											"type": "text",
+											"value": "",
+											"caption": "Scope ID (subnet address, e.g., 192.168.1.0)."
+										},
+										{
+											"id": "ipAddress",
+											"title": "IP Address",
+											"type": "text",
+											"value": "",
+											"caption": "IPv4 address of the reservation to remove (e.g., 192.168.1.100)."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								}
+							]
+						}
+					}
+				],
+				"notes": "",
+				"icon": "network-outline",
+				"uid": "",
+				"gid": "",
+				"kill": "none",
+				"runner": false,
+				"script": "#requires -Version 7.0\n# Copyright (c) 2026 Tim Alderweireldt. All rights reserved.\n<#!\nxyOps Windows DHCP Event Plugin (PowerShell 7)\nManage Microsoft Windows DHCP Server including:\n- List all DHCP scopes with statistics\n- List all DHCP leases with filtering\n- List leases for a specific scope\n- Add DHCP reservations with duplicate check\n- Remove DHCP reservations\n\nRequires: Windows DhcpServer PowerShell module (Windows Server 2016+)\nPlatform: Windows only — must run on the DHCP server itself (via xyOps Satellite)\n\nI/O contract:\n- Read one JSON object from STDIN (job), write progress/messages as JSON lines of the\n  form: { \"xy\": 1, ... } to STDOUT.\n- On success, emit: { \"xy\": 1, \"code\": 0, \"data\": <result>, \"description\": \"...\" }\n- On error, emit:   { \"xy\": 1, \"code\": <nonzero>, \"description\": \"...\" } and exit 1.\n\nTest locally:\n  pwsh -NoProfile -ExecutionPolicy Bypass -File .\\dhcp.ps1 < job.json\n#>\n\nSet-StrictMode -Version Latest\n$ErrorActionPreference = 'Stop'\n\n#region xyOps Output Helpers\n\nfunction Write-XY {\n  param([hashtable]$Object)\n  $payload = [ordered]@{ xy = 1 }\n  foreach ($k in $Object.Keys) { $payload[$k] = $Object[$k] }\n  [Console]::Out.WriteLine(($payload | ConvertTo-Json -Depth 20 -Compress))\n  [Console]::Out.Flush()\n}\n\nfunction Write-XYProgress {\n  param([double]$Value, [string]$Status)\n  $o = @{ progress = [math]::Round($Value, 4) }\n  if ($Status) { $o.status = $Status }\n  Write-XY $o\n}\n\nfunction Write-XYSuccess {\n  param($Data, [string]$Description, [array]$Files = @())\n  # IMPORTANT: xyOps considers a job complete when it sees the 'code' property\n  # We must send data/files FIRST, then send completion message with 'code'\n  # Reference: xyops/docs/plugins.md line 147\n  \n  # Step 1: Send data and files (WITHOUT code property)\n  $dataOutput = [ordered]@{}\n  if ($Data) { $dataOutput.data = $Data }\n  if ($Files.Count -gt 0) { $dataOutput.files = $Files }\n  if ($dataOutput.Count -gt 0) {\n    Write-XY $dataOutput\n  }\n  \n  # Step 2: Send completion message (WITH code property) - MUST BE LAST\n  $completionOutput = [ordered]@{ code = 0 }\n  if ($Description) { $completionOutput.description = $Description }\n  Write-XY $completionOutput\n}\n\nfunction Write-XYError {\n  param([int]$Code, [string]$Description)\n  # Error completion message with code property\n  $errorOutput = [ordered]@{ code = $Code }\n  if ($Description) { $errorOutput.description = $Description }\n  Write-XY $errorOutput\n}\n\nfunction Read-JobFromStdin {\n  $raw = [Console]::In.ReadToEnd()\n  if ([string]::IsNullOrWhiteSpace($raw)) { throw 'No job JSON received on STDIN' }\n  return $raw | ConvertFrom-Json -ErrorAction Stop\n}\n\nfunction Get-Param {\n  param($Params, [string]$Name, $Default = $null)\n  if ($Params.PSObject.Properties.Name -contains $Name) { return $Params.$Name }\n  return $Default\n}\n\nfunction Get-NestedValue {\n  param($Object, [string]$Path)\n  if (-not $Path -or ($Path.Trim() -eq '')) { return $Object }\n  $cur = $Object\n  foreach ($part in $Path.Split('.')) {\n    if ($null -eq $cur) { return $null }\n    if ($cur -is [System.Collections.IDictionary]) {\n      if (-not $cur.Contains($part)) { return $null }\n      $cur = $cur[$part]\n    }\n    else {\n      $cur = $cur.PSObject.Properties[$part].Value\n    }\n  }\n  return $cur\n}\n\n#endregion\n\n#region DhcpServer Module Check\n\nfunction Assert-DhcpServerModule {\n  # Try to import the module directly (PowerShell 7 compatibility)\n  try {\n    Import-Module DhcpServer -ErrorAction Stop -WarningAction SilentlyContinue\n  }\n  catch {\n    # Provide detailed error message\n    $errorMsg = $_.Exception.Message\n    throw (@(\n      'Failed to load the DhcpServer PowerShell module.',\n      'This plugin requires:',\n      '  - Windows Server 2016+ with DHCP Server role installed',\n      '  - Or Windows with RSAT DHCP Server Tools installed',\n      '  - Must run on Windows (not available on Linux/macOS)',\n      '',\n      \"Error: $errorMsg\",\n      '',\n      'To install RSAT DHCP Tools:',\n      '  Add-WindowsCapability -Online -Name Rsat.DHCP.Tools~~~~0.0.1.0'\n    ) -join \"`n\")\n  }\n  \n  # Verify module loaded successfully\n  if (-not (Get-Module -Name 'DhcpServer')) {\n    throw 'DhcpServer module import appeared to succeed but module is not loaded. Please check module installation.'\n  }\n}\n\n#endregion\n\n#region Helper Functions\n\nfunction Format-TimeSpan {\n  param($TimeSpan)\n  if ($null -eq $TimeSpan) { return 'N/A' }\n  if ($TimeSpan.TotalDays -ge 1) {\n    return \"$([math]::Floor($TimeSpan.TotalDays))d $($TimeSpan.Hours)h\"\n  }\n  if ($TimeSpan.TotalHours -ge 1) {\n    return \"$([math]::Floor($TimeSpan.TotalHours))h $($TimeSpan.Minutes)m\"\n  }\n  if ($TimeSpan.TotalMinutes -ge 1) {\n    return \"$([math]::Floor($TimeSpan.TotalMinutes))m $($TimeSpan.Seconds)s\"\n  }\n  return \"$($TimeSpan.Seconds)s\"\n}\n\nfunction Format-DateTime {\n  param($DateTime)\n  if ($null -eq $DateTime) { return 'N/A' }\n  return $DateTime.ToString('yyyy-MM-dd HH:mm:ss')\n}\n\nfunction Format-MacAddress {\n  param([string]$Mac)\n  \n  if ([string]::IsNullOrWhiteSpace($Mac)) {\n    throw \"MAC address cannot be empty\"\n  }\n  \n  # Remove common separators (-, :, .) and whitespace\n  $clean = $Mac -replace '[^0-9A-Fa-f]', ''\n  \n  # Validate length (must be exactly 12 hex characters)\n  if ($clean.Length -ne 12) {\n    throw (@(\n      \"Invalid MAC address: '$Mac'\",\n      \"A MAC address must contain exactly 12 hexadecimal characters (0-9, A-F).\",\n      \"Valid formats:\",\n      \"  - 00-50-56-C0-00-08\",\n      \"  - 00:50:56:C0:00:08\",\n      \"  - 0050.56C0.0008\",\n      \"  - 005056C00008\",\n      \"Found $($clean.Length) hex characters after removing separators.\"\n    ) -join \"`n\")\n  }\n  \n  # Validate it's all hexadecimal (should be guaranteed by the replace above, but double-check)\n  if ($clean -notmatch '^[0-9A-Fa-f]{12}$') {\n    throw \"Invalid MAC address: '$Mac' contains invalid characters. Only 0-9 and A-F are allowed.\"\n  }\n  \n  # Normalize to XX-XX-XX-XX-XX-XX format\n  return (0..5 | ForEach-Object { $clean.Substring($_ * 2, 2).ToUpper() }) -join '-'\n}\n\nfunction Resolve-InputValue {\n  param($Params, $JobInput, [string]$FieldName, [string]$SourceField, [string]$DataPathField)\n\n  $source = Get-Param $Params $SourceField 'manual'\n  if ($source -eq 'input') {\n    if (-not $JobInput) { throw 'No input data available from previous job' }\n    $inputData = if ($JobInput.PSObject.Properties.Name -contains 'data') { $JobInput.data } else { $JobInput }\n    $path = Get-Param $Params $DataPathField ''\n    $val = Get-NestedValue $inputData $path\n    if ($null -eq $val) { throw \"Data path '$path' not found in input data\" }\n    return [string]$val\n  }\n\n  return Get-Param $Params $FieldName ''\n}\n\nfunction Get-BracketedValue {\n  param([string]$Value)\n  # Extract value from brackets in format \"Display Text [Value]\"\n  if ($Value -match '\\[([^\\]]+)\\]') {\n    return $Matches[1]\n  }\n  return $Value\n}\n\n#endregion\n\n#region Tool: List All Scopes\n\nfunction Invoke-ListScopes {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Retrieving DHCP scopes...'\n\n  $includeStats = if ($Params.PSObject.Properties.Name -contains 'includeStatistics') { [bool]$Params.includeStatistics } else { $true }\n\n  # Get all scopes\n  $scopes = @(Get-DhcpServerv4Scope -ErrorAction Stop)\n\n  Write-XYProgress 0.40 \"Found $($scopes.Count) scope(s)\"\n\n  # Build results\n  $rows = @()\n  $outputItems = @()\n  $idx = 0\n\n  foreach ($scope in $scopes) {\n    $idx++\n    Write-XYProgress (0.40 + (0.40 * $idx / $scopes.Count)) \"Processing scope $($scope.ScopeId)...\"\n\n    $stats = $null\n    if ($includeStats) {\n      try {\n        $stats = Get-DhcpServerv4ScopeStatistics -ScopeId $scope.ScopeId -ErrorAction Stop\n      }\n      catch {\n        # If statistics fail, continue without them\n      }\n    }\n\n    $usagePercent = if ($stats -and $stats.InUse -gt 0 -and $stats.Free -ge 0) {\n      [math]::Round(($stats.InUse / ($stats.InUse + $stats.Free)) * 100, 2)\n    } else { 0 }\n\n    $state = $scope.State.ToString()\n    $leaseDuration = Format-TimeSpan $scope.LeaseDuration\n\n    if ($includeStats -and $stats) {\n      $rows += ,@($idx, $scope.ScopeId, $scope.Name, $scope.SubnetMask, $scope.StartRange, $scope.EndRange, $state, $leaseDuration, $stats.InUse, $stats.Free, \"$usagePercent%\")\n    }\n    else {\n      $rows += ,@($idx, $scope.ScopeId, $scope.Name, $scope.SubnetMask, $scope.StartRange, $scope.EndRange, $state, $leaseDuration)\n    }\n\n    $item = [pscustomobject]@{\n      scopeId      = $scope.ScopeId.ToString()\n      name         = $scope.Name\n      subnetMask   = $scope.SubnetMask.ToString()\n      startRange   = $scope.StartRange.ToString()\n      endRange     = $scope.EndRange.ToString()\n      state        = $state\n      leaseDuration = $leaseDuration\n    }\n\n    if ($includeStats -and $stats) {\n      $item | Add-Member -NotePropertyName 'activeLeases' -NotePropertyValue $stats.InUse\n      $item | Add-Member -NotePropertyName 'freeAddresses' -NotePropertyValue $stats.Free\n      $item | Add-Member -NotePropertyName 'usagePercent' -NotePropertyValue $usagePercent\n    }\n\n    $outputItems += $item\n  }\n\n  Write-XYProgress 0.85 'Generating output...'\n\n  # Display table\n  if ($includeStats) {\n    Write-XY @{ table = @{\n      title   = \"DHCP Scopes\"\n      header  = @('#', 'Scope ID', 'Name', 'Subnet Mask', 'Start Range', 'End Range', 'State', 'Lease Duration', 'Active', 'Free', 'Usage')\n      rows    = $rows\n      caption = \"Found $($scopes.Count) scope(s)\"\n    } }\n  }\n  else {\n    Write-XY @{ table = @{\n      title   = \"DHCP Scopes\"\n      header  = @('#', 'Scope ID', 'Name', 'Subnet Mask', 'Start Range', 'End Range', 'State', 'Lease Duration')\n      rows    = $rows\n      caption = \"Found $($scopes.Count) scope(s)\"\n    } }\n  }\n\n  # Generate files\n  $generatedFiles = @()\n  $baseName = \"dhcp_scopes\"\n  $timestamp = [datetime]::UtcNow.ToString('o')\n\n  # CSV\n  $csvFileName = \"$baseName.csv\"\n  $csvPath = Join-Path (Get-Location).Path $csvFileName\n  if ($outputItems.Count -gt 0) {\n    $outputItems | Export-Csv -Path $csvPath -NoTypeInformation -Encoding utf8NoBOM -Force\n    if ((Test-Path $csvPath) -and ((Get-Item $csvPath).Length -gt 0)) {\n      $generatedFiles += $csvFileName\n    }\n  }\n\n  # Markdown\n  $mdFileName = \"$baseName.md\"\n  $mdPath = Join-Path (Get-Location).Path $mdFileName\n  $mdLines = @()\n  $mdLines += \"# DHCP Scopes\"\n  $mdLines += ''\n  $mdLines += \"- **Total Scopes:** $($scopes.Count)\"\n  $mdLines += \"- **Timestamp:** $timestamp\"\n  $mdLines += ''\n\n  if ($includeStats) {\n    $mdLines += '| # | Scope ID | Name | Subnet Mask | Start Range | End Range | State | Lease Duration | Active | Free | Usage |'\n    $mdLines += '|---|----------|------|-------------|-------------|-----------|-------|----------------|--------|------|-------|'\n    $mdIdx = 0\n    foreach ($item in $outputItems) {\n      $mdIdx++\n      $mdLines += \"| $mdIdx | $($item.scopeId) | $($item.name) | $($item.subnetMask) | $($item.startRange) | $($item.endRange) | $($item.state) | $($item.leaseDuration) | $($item.activeLeases) | $($item.freeAddresses) | $($item.usagePercent)% |\"\n    }\n  }\n  else {\n    $mdLines += '| # | Scope ID | Name | Subnet Mask | Start Range | End Range | State | Lease Duration |'\n    $mdLines += '|---|----------|------|-------------|-------------|-----------|-------|----------------|'\n    $mdIdx = 0\n    foreach ($item in $outputItems) {\n      $mdIdx++\n      $mdLines += \"| $mdIdx | $($item.scopeId) | $($item.name) | $($item.subnetMask) | $($item.startRange) | $($item.endRange) | $($item.state) | $($item.leaseDuration) |\"\n    }\n  }\n\n  if ($mdLines.Count -gt 0) {\n    ($mdLines -join \"`n\") | Out-File -FilePath $mdPath -Encoding utf8NoBOM -Force\n    if ((Test-Path $mdPath) -and ((Get-Item $mdPath).Length -gt 0)) {\n      $generatedFiles += $mdFileName\n    }\n  }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  [pscustomobject]@{\n    tool           = 'listScopes'\n    success        = $true\n    count          = $scopes.Count\n    scopes         = $outputItems\n    generatedFiles = $generatedFiles\n    timestamp      = $timestamp\n  }\n}\n\n#endregion\n\n#region Tool: List All Leases\n\nfunction Invoke-ListLeases {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Retrieving DHCP leases...'\n\n  $leaseStateFilter = (Get-Param $Params 'leaseState' 'ALL').ToUpper()\n\n  # Get all scopes first\n  $scopes = @(Get-DhcpServerv4Scope -ErrorAction Stop)\n  Write-XYProgress 0.20 \"Found $($scopes.Count) scope(s), retrieving leases...\"\n\n  $allLeases = @()\n  $scopeIdx = 0\n  foreach ($scope in $scopes) {\n    $scopeIdx++\n    Write-XYProgress (0.20 + (0.50 * $scopeIdx / $scopes.Count)) \"Retrieving leases from scope $($scope.ScopeId)...\"\n    try {\n      $leases = @(Get-DhcpServerv4Lease -ScopeId $scope.ScopeId -ErrorAction Stop)\n      $allLeases += $leases\n    }\n    catch {\n      # Continue if a scope has no leases or fails\n    }\n  }\n\n  Write-XYProgress 0.70 \"Retrieved $($allLeases.Count) total lease(s)\"\n\n  # Filter by state\n  if ($leaseStateFilter -ne 'ALL') {\n    $allLeases = @($allLeases | Where-Object { $_.AddressState -eq $leaseStateFilter })\n    Write-XYProgress 0.75 \"Filtered to $($allLeases.Count) lease(s) with state: $leaseStateFilter\"\n  }\n\n  # Build results\n  $rows = @()\n  $outputItems = @()\n  $idx = 0\n\n  foreach ($lease in $allLeases) {\n    $idx++\n    $expiryStr = if ($lease.LeaseExpiryTime) { Format-DateTime $lease.LeaseExpiryTime } else { 'N/A' }\n    $mac = if ($lease.ClientId) { $lease.ClientId.ToString() } else { 'N/A' }\n    $hostname = if ($lease.HostName) { $lease.HostName } else { '' }\n\n    $rows += ,@($idx, $lease.IPAddress, $hostname, $mac, $lease.AddressState, $expiryStr, $lease.ScopeId)\n\n    $outputItems += [pscustomobject]@{\n      ipAddress    = $lease.IPAddress.ToString()\n      hostname     = $hostname\n      macAddress   = $mac\n      state        = $lease.AddressState.ToString()\n      leaseExpiry  = $expiryStr\n      scopeId      = $lease.ScopeId.ToString()\n    }\n  }\n\n  Write-XYProgress 0.85 'Generating output...'\n\n  # Display table\n  Write-XY @{ table = @{\n    title   = \"DHCP Leases\"\n    header  = @('#', 'IP Address', 'Hostname', 'MAC Address', 'State', 'Lease Expiry', 'Scope ID')\n    rows    = $rows\n    caption = \"Found $($allLeases.Count) lease(s)\"\n  } }\n\n  # Generate files\n  $generatedFiles = @()\n  $baseName = \"dhcp_leases\"\n  $timestamp = [datetime]::UtcNow.ToString('o')\n\n  # CSV\n  $csvFileName = \"$baseName.csv\"\n  $csvPath = Join-Path (Get-Location).Path $csvFileName\n  if ($outputItems.Count -gt 0) {\n    $outputItems | Export-Csv -Path $csvPath -NoTypeInformation -Encoding utf8NoBOM -Force\n    if ((Test-Path $csvPath) -and ((Get-Item $csvPath).Length -gt 0)) {\n      $generatedFiles += $csvFileName\n    }\n  }\n\n  # Markdown\n  $mdFileName = \"$baseName.md\"\n  $mdPath = Join-Path (Get-Location).Path $mdFileName\n  $mdLines = @()\n  $mdLines += \"# DHCP Leases\"\n  $mdLines += ''\n  $mdLines += \"- **Total Leases:** $($allLeases.Count)\"\n  $mdLines += \"- **Filter:** $leaseStateFilter\"\n  $mdLines += \"- **Timestamp:** $timestamp\"\n  $mdLines += ''\n  $mdLines += '| # | IP Address | Hostname | MAC Address | State | Lease Expiry | Scope ID |'\n  $mdLines += '|---|------------|----------|-------------|-------|--------------|----------|'\n  $mdIdx = 0\n  foreach ($item in $outputItems) {\n    $mdIdx++\n    $mdLines += \"| $mdIdx | $($item.ipAddress) | $($item.hostname) | $($item.macAddress) | $($item.state) | $($item.leaseExpiry) | $($item.scopeId) |\"\n  }\n\n  if ($mdLines.Count -gt 0) {\n    ($mdLines -join \"`n\") | Out-File -FilePath $mdPath -Encoding utf8NoBOM -Force\n    if ((Test-Path $mdPath) -and ((Get-Item $mdPath).Length -gt 0)) {\n      $generatedFiles += $mdFileName\n    }\n  }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  [pscustomobject]@{\n    tool           = 'listLeases'\n    success        = $true\n    count          = $allLeases.Count\n    filter         = $leaseStateFilter\n    leases         = $outputItems\n    generatedFiles = $generatedFiles\n    timestamp      = $timestamp\n  }\n}\n\n#endregion\n\n#region Tool: List Leases Per Scope\n\nfunction Invoke-ListLeasesPerScope {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $scopeId = (Resolve-InputValue $Params $JobInput 'scopeId' 'inputSource' 'dataPath').Trim()\n  $leaseStateFilter = (Get-Param $Params 'leaseState' 'ALL').ToUpper()\n\n  if (-not $scopeId) { throw 'Scope ID is required' }\n\n  # Validate scope exists\n  try {\n    $scope = Get-DhcpServerv4Scope -ScopeId $scopeId -ErrorAction Stop\n  }\n  catch {\n    throw \"Scope '$scopeId' not found on this DHCP server\"\n  }\n\n  Write-XYProgress 0.30 \"Retrieving leases from scope $scopeId...\"\n\n  $leases = @(Get-DhcpServerv4Lease -ScopeId $scopeId -ErrorAction Stop)\n\n  Write-XYProgress 0.60 \"Retrieved $($leases.Count) lease(s)\"\n\n  # Filter by state\n  if ($leaseStateFilter -ne 'ALL') {\n    $leases = @($leases | Where-Object { $_.AddressState -eq $leaseStateFilter })\n    Write-XYProgress 0.65 \"Filtered to $($leases.Count) lease(s) with state: $leaseStateFilter\"\n  }\n\n  # Build results\n  $rows = @()\n  $outputItems = @()\n  $idx = 0\n\n  foreach ($lease in $leases) {\n    $idx++\n    $expiryStr = if ($lease.LeaseExpiryTime) { Format-DateTime $lease.LeaseExpiryTime } else { 'N/A' }\n    $mac = if ($lease.ClientId) { $lease.ClientId.ToString() } else { 'N/A' }\n    $hostname = if ($lease.HostName) { $lease.HostName } else { '' }\n\n    $rows += ,@($idx, $lease.IPAddress, $hostname, $mac, $lease.AddressState, $expiryStr)\n\n    $outputItems += [pscustomobject]@{\n      ipAddress    = $lease.IPAddress.ToString()\n      hostname     = $hostname\n      macAddress   = $mac\n      state        = $lease.AddressState.ToString()\n      leaseExpiry  = $expiryStr\n    }\n  }\n\n  Write-XYProgress 0.75 'Generating output...'\n\n  # Display table\n  Write-XY @{ table = @{\n    title   = \"DHCP Leases — Scope $scopeId\"\n    header  = @('#', 'IP Address', 'Hostname', 'MAC Address', 'State', 'Lease Expiry')\n    rows    = $rows\n    caption = \"Found $($leases.Count) lease(s) in scope $scopeId\"\n  } }\n\n  # Generate files\n  $generatedFiles = @()\n  $baseName = \"dhcp_leases_scope_$($scopeId -replace '[^a-zA-Z0-9._-]', '_')\"\n  $timestamp = [datetime]::UtcNow.ToString('o')\n\n  # CSV\n  $csvFileName = \"$baseName.csv\"\n  $csvPath = Join-Path (Get-Location).Path $csvFileName\n  if ($outputItems.Count -gt 0) {\n    $outputItems | Export-Csv -Path $csvPath -NoTypeInformation -Encoding utf8NoBOM -Force\n    if ((Test-Path $csvPath) -and ((Get-Item $csvPath).Length -gt 0)) {\n      $generatedFiles += $csvFileName\n    }\n  }\n\n  # Markdown\n  $mdFileName = \"$baseName.md\"\n  $mdPath = Join-Path (Get-Location).Path $mdFileName\n  $mdLines = @()\n  $mdLines += \"# DHCP Leases — Scope $scopeId\"\n  $mdLines += ''\n  $mdLines += \"- **Scope:** $scopeId ($($scope.Name))\"\n  $mdLines += \"- **Total Leases:** $($leases.Count)\"\n  $mdLines += \"- **Filter:** $leaseStateFilter\"\n  $mdLines += \"- **Timestamp:** $timestamp\"\n  $mdLines += ''\n  $mdLines += '| # | IP Address | Hostname | MAC Address | State | Lease Expiry |'\n  $mdLines += '|---|------------|----------|-------------|-------|--------------|'\n  $mdIdx = 0\n  foreach ($item in $outputItems) {\n    $mdIdx++\n    $mdLines += \"| $mdIdx | $($item.ipAddress) | $($item.hostname) | $($item.macAddress) | $($item.state) | $($item.leaseExpiry) |\"\n  }\n\n  if ($mdLines.Count -gt 0) {\n    ($mdLines -join \"`n\") | Out-File -FilePath $mdPath -Encoding utf8NoBOM -Force\n    if ((Test-Path $mdPath) -and ((Get-Item $mdPath).Length -gt 0)) {\n      $generatedFiles += $mdFileName\n    }\n  }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  [pscustomobject]@{\n    tool           = 'listLeasesPerScope'\n    success        = $true\n    scopeId        = $scopeId\n    scopeName      = $scope.Name\n    count          = $leases.Count\n    filter         = $leaseStateFilter\n    leases         = $outputItems\n    generatedFiles = $generatedFiles\n    timestamp      = $timestamp\n  }\n}\n\n#endregion\n\n#region Tool: Add DHCP Reservation\n\nfunction Invoke-AddReservation {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $scopeId = (Resolve-InputValue $Params $JobInput 'scopeId' 'inputSource' 'dataPath').Trim()\n  $ipAddress = (Resolve-InputValue $Params $JobInput 'ipAddress' 'inputSource' 'dataPath').Trim()\n  $macAddress = (Resolve-InputValue $Params $JobInput 'macAddress' 'inputSource' 'dataPath').Trim()\n  $clientName = (Resolve-InputValue $Params $JobInput 'clientName' 'inputSource' 'dataPath').Trim()\n  $description = (Resolve-InputValue $Params $JobInput 'description' 'inputSource' 'dataPath').Trim()\n  $reservationType = Get-BracketedValue (Get-Param $Params 'reservationType' 'Both')\n\n  if (-not $scopeId) { throw 'Scope ID is required' }\n  if (-not $ipAddress) { throw 'IP Address is required' }\n  if (-not $macAddress) { throw 'MAC Address is required' }\n  if (-not $clientName) { throw 'Client Name is required' }\n\n  # Validate IP address\n  $parsedIP = $null\n  if (-not [System.Net.IPAddress]::TryParse($ipAddress, [ref]$parsedIP)) {\n    throw \"Invalid IP address: $ipAddress\"\n  }\n  if ($parsedIP.AddressFamily -ne 'InterNetwork') {\n    throw \"Only IPv4 addresses are supported, got: $ipAddress\"\n  }\n\n  # Validate and normalize MAC address\n  try {\n    $macAddress = Format-MacAddress $macAddress\n  }\n  catch {\n    throw $_.Exception.Message\n  }\n\n  # Validate scope exists\n  try {\n    $scope = Get-DhcpServerv4Scope -ScopeId $scopeId -ErrorAction Stop\n  }\n  catch {\n    throw \"Scope '$scopeId' not found on this DHCP server\"\n  }\n\n  Write-XYProgress 0.30 'Checking for existing reservation...'\n\n  # Check if IP is already reserved\n  try {\n    # Get all reservations in scope to check if IP already exists\n    $allReservations = Get-DhcpServerv4Reservation -ScopeId $scopeId -ErrorAction Stop\n    $existing = $allReservations | Where-Object { $_.IPAddress.ToString() -eq $ipAddress }\n    if ($existing) {\n      throw (@(\n        \"RESERVATION ALREADY EXISTS\",\n        \"The IP address $ipAddress is already reserved in scope $scopeId.\",\n        \"\",\n        \"Current reservation details:\",\n        \"  - Client Name: $($existing.Name)\",\n        \"  - MAC Address: $($existing.ClientId)\",\n        \"  - Type: $($existing.Type)\",\n        $(if ($existing.Description) { \"  - Description: $($existing.Description)\" } else { \"\" }),\n        \"\",\n        \"To update this reservation, use the 'Update Reservation MAC Address' tool or remove it first.\"\n      ) -join \"`n\")\n    }\n  }\n  catch {\n    if ($_.Exception.Message -like \"*RESERVATION ALREADY EXISTS*\") {\n      throw $_\n    }\n    # If error is something else, continue (scope might be empty)\n  }\n\n  Write-XY @{ table = @{\n    title  = 'Reservation Details'\n    header = @('Property', 'Value')\n    rows   = @(\n      @('Scope ID', $scopeId),\n      @('Scope Name', $scope.Name),\n      @('IP Address', $ipAddress),\n      @('MAC Address', $macAddress),\n      @('Client Name', $clientName),\n      @('Description', $(if ($description) { $description } else { '(none)' })),\n      @('Type', $reservationType)\n    )\n    caption = ''\n  } }\n\n  Write-XYProgress 0.50 \"Creating reservation for $ipAddress...\"\n\n  $addParams = @{\n    ScopeId     = $scopeId\n    IPAddress   = $ipAddress\n    ClientId    = $macAddress\n    Name        = $clientName\n    Type        = $reservationType\n    ErrorAction = 'Stop'\n  }\n  if ($description) {\n    $addParams.Description = $description\n  }\n\n  try {\n    Add-DhcpServerv4Reservation @addParams\n  }\n  catch {\n    $errorMsg = $_.Exception.Message\n    # Check if error indicates reservation already exists\n    if ($errorMsg -like \"*already*\" -or $errorMsg -like \"*exist*\" -or $errorMsg -like \"*ClientID*\") {\n      throw (@(\n        \"RESERVATION ALREADY EXISTS\",\n        \"Failed to create reservation for IP $ipAddress in scope $scopeId.\",\n        \"\",\n        \"This usually means:\",\n        \"  - The IP address is already reserved to another MAC address\",\n        \"  - The MAC address is already reserved to another IP address\",\n        \"\",\n        \"Use the 'List Leases Per Scope' or 'Update Reservation MAC Address' tool to manage existing reservations.\",\n        \"\",\n        \"Original error: $errorMsg\"\n      ) -join \"`n\")\n    }\n    else {\n      throw \"Failed to create DHCP reservation: $errorMsg\"\n    }\n  }\n\n  Write-XYProgress 0.80 'Reservation created successfully'\n\n  # Verify reservation was created (optional validation)\n  $newReservation = $null\n  try {\n    # Get all reservations for the scope and find ours\n    $allReservations = Get-DhcpServerv4Reservation -ScopeId $scopeId -ErrorAction Stop\n    $newReservation = $allReservations | Where-Object { $_.IPAddress.ToString() -eq $ipAddress }\n  }\n  catch {\n    # Verification failed but reservation was created, so continue\n    Write-XYProgress 0.85 'Reservation created (verification skipped)'\n  }\n\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Property', 'Value')\n    rows    = @(\n      @('IP Address', $ipAddress),\n      @('MAC Address', $macAddress),\n      @('Client Name', $clientName),\n      @('Scope', \"$scopeId ($($scope.Name))\"),\n      @('Type', $reservationType),\n      @('Status', 'Created')\n    )\n    caption = 'DHCP reservation created successfully'\n  } }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  [pscustomobject]@{\n    tool             = 'addReservation'\n    success          = $true\n    scopeId          = $scopeId\n    scopeName        = $scope.Name\n    ipAddress        = $ipAddress\n    macAddress       = $macAddress\n    clientName       = $clientName\n    description      = $description\n    reservationType  = $reservationType\n    timestamp        = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Tool: Update Reservation MAC Address\n\nfunction Invoke-UpdateReservation {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $scopeId = (Resolve-InputValue $Params $JobInput 'scopeId' 'inputSource' 'dataPath').Trim()\n  $ipAddress = (Resolve-InputValue $Params $JobInput 'ipAddress' 'inputSource' 'dataPath').Trim()\n  $newMacAddress = (Resolve-InputValue $Params $JobInput 'newMacAddress' 'inputSource' 'dataPath').Trim()\n\n  if (-not $scopeId) { throw 'Scope ID is required' }\n  if (-not $ipAddress) { throw 'IP Address is required' }\n  if (-not $newMacAddress) { throw 'New MAC Address is required' }\n\n  # Validate IP address\n  $parsedIP = $null\n  if (-not [System.Net.IPAddress]::TryParse($ipAddress, [ref]$parsedIP)) {\n    throw \"Invalid IP address: $ipAddress\"\n  }\n\n  # Validate and normalize MAC address\n  try {\n    $newMacAddress = Format-MacAddress $newMacAddress\n  }\n  catch {\n    throw $_.Exception.Message\n  }\n\n  # Validate scope exists\n  try {\n    $scope = Get-DhcpServerv4Scope -ScopeId $scopeId -ErrorAction Stop\n  }\n  catch {\n    throw \"Scope '$scopeId' not found on this DHCP server\"\n  }\n\n  Write-XYProgress 0.30 'Checking for existing reservation...'\n\n  # Get existing reservation\n  $allReservations = Get-DhcpServerv4Reservation -ScopeId $scopeId -ErrorAction Stop\n  $existingReservation = $allReservations | Where-Object { $_.IPAddress.ToString() -eq $ipAddress }\n  \n  if (-not $existingReservation) {\n    throw \"Reservation for IP address $ipAddress not found in scope $scopeId. Use 'Add DHCP Reservation' to create a new reservation.\"\n  }\n\n  $oldMacAddress = $existingReservation.ClientId.ToString()\n  $clientName = $existingReservation.Name\n  $description = $existingReservation.Description\n  $reservationType = $existingReservation.Type.ToString()\n\n  Write-XY @{ table = @{\n    title  = 'Reservation Update'\n    header = @('Property', 'Current Value', 'New Value')\n    rows   = @(\n      @('Scope ID', $scopeId, $scopeId),\n      @('Scope Name', $scope.Name, $scope.Name),\n      @('IP Address', $ipAddress, $ipAddress),\n      @('MAC Address', $oldMacAddress, $newMacAddress),\n      @('Client Name', $clientName, $clientName),\n      @('Type', $reservationType, $reservationType)\n    )\n    caption = 'The MAC address will be updated for this reservation'\n  } }\n\n  Write-XYProgress 0.50 \"Updating MAC address for $ipAddress...\"\n\n  # Remove old reservation (use IPAddress only, not ScopeId - parameter set conflict)\n  try {\n    Remove-DhcpServerv4Reservation -IPAddress $ipAddress -ErrorAction Stop\n    Write-XYProgress 0.60 'Old reservation removed'\n  }\n  catch {\n    throw \"Failed to remove existing reservation: $($_.Exception.Message)\"\n  }\n\n  # Add new reservation with new MAC\n  try {\n    $addParams = @{\n      ScopeId     = $scopeId\n      IPAddress   = $ipAddress\n      ClientId    = $newMacAddress\n      Name        = $clientName\n      Type        = $reservationType\n      ErrorAction = 'Stop'\n    }\n    if ($description) {\n      $addParams.Description = $description\n    }\n\n    Add-DhcpServerv4Reservation @addParams\n    Write-XYProgress 0.80 'New reservation created with updated MAC address'\n  }\n  catch {\n    # Try to restore old reservation if new one fails\n    Write-XYProgress 0.75 'Failed to create new reservation, attempting to restore...'\n    try {\n      $restoreParams = @{\n        ScopeId     = $scopeId\n        IPAddress   = $ipAddress\n        ClientId    = $oldMacAddress\n        Name        = $clientName\n        Type        = $reservationType\n        ErrorAction = 'Stop'\n      }\n      if ($description) {\n        $restoreParams.Description = $description\n      }\n      Add-DhcpServerv4Reservation @restoreParams\n      throw \"Failed to update MAC address. Original reservation has been restored. Error: $($_.Exception.Message)\"\n    }\n    catch {\n      throw \"CRITICAL: Failed to update and unable to restore original reservation. Manual intervention required. Error: $($_.Exception.Message)\"\n    }\n  }\n\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Property', 'Value')\n    rows    = @(\n      @('IP Address', $ipAddress),\n      @('Old MAC Address', $oldMacAddress),\n      @('New MAC Address', $newMacAddress),\n      @('Client Name', $clientName),\n      @('Scope', \"$scopeId ($($scope.Name))\"),\n      @('Status', 'Updated')\n    )\n    caption = 'DHCP reservation MAC address updated successfully'\n  } }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  [pscustomobject]@{\n    tool          = 'updateReservation'\n    success       = $true\n    scopeId       = $scopeId\n    scopeName     = $scope.Name\n    ipAddress     = $ipAddress\n    oldMacAddress = $oldMacAddress\n    newMacAddress = $newMacAddress\n    clientName    = $clientName\n    timestamp     = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Tool: Remove DHCP Reservation\n\nfunction Invoke-RemoveReservation {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $scopeId = (Resolve-InputValue $Params $JobInput 'scopeId' 'inputSource' 'dataPath').Trim()\n  $ipAddress = (Resolve-InputValue $Params $JobInput 'ipAddress' 'inputSource' 'dataPath').Trim()\n\n  if (-not $scopeId) { throw 'Scope ID is required' }\n  if (-not $ipAddress) { throw 'IP Address is required' }\n\n  # Validate IP address\n  $parsedIP = $null\n  if (-not [System.Net.IPAddress]::TryParse($ipAddress, [ref]$parsedIP)) {\n    throw \"Invalid IP address: $ipAddress\"\n  }\n\n  # Validate scope exists\n  try {\n    $scope = Get-DhcpServerv4Scope -ScopeId $scopeId -ErrorAction Stop\n  }\n  catch {\n    throw \"Scope '$scopeId' not found on this DHCP server\"\n  }\n\n  Write-XYProgress 0.30 'Checking for existing reservation...'\n\n  # Check if reservation exists (get all for scope then filter)\n  try {\n    $allReservations = Get-DhcpServerv4Reservation -ScopeId $scopeId -ErrorAction Stop\n    $reservation = $allReservations | Where-Object { $_.IPAddress.ToString() -eq $ipAddress }\n    if (-not $reservation) {\n      throw \"Reservation for IP address $ipAddress not found in scope $scopeId\"\n    }\n  }\n  catch {\n    throw \"Reservation for IP address $ipAddress not found in scope $scopeId. $($_.Exception.Message)\"\n  }\n\n  Write-XY @{ table = @{\n    title  = 'Reservation to Remove'\n    header = @('Property', 'Value')\n    rows   = @(\n      @('Scope ID', $scopeId),\n      @('Scope Name', $scope.Name),\n      @('IP Address', $ipAddress),\n      @('MAC Address', $reservation.ClientId),\n      @('Client Name', $reservation.Name),\n      @('Description', $(if ($reservation.Description) { $reservation.Description } else { '(none)' }))\n    )\n    caption = ''\n  } }\n\n  Write-XYProgress 0.50 \"Removing reservation for $ipAddress...\"\n\n  # Remove reservation (use IPAddress only, not ScopeId - parameter set conflict)\n  Remove-DhcpServerv4Reservation -IPAddress $ipAddress -ErrorAction Stop\n\n  Write-XYProgress 0.80 'Reservation removed successfully'\n\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Property', 'Value')\n    rows    = @(\n      @('IP Address', $ipAddress),\n      @('Client Name', $reservation.Name),\n      @('Scope', \"$scopeId ($($scope.Name))\"),\n      @('Status', 'Removed')\n    )\n    caption = 'DHCP reservation removed successfully'\n  } }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  [pscustomobject]@{\n    tool       = 'removeReservation'\n    success    = $true\n    scopeId    = $scopeId\n    scopeName  = $scope.Name\n    ipAddress  = $ipAddress\n    clientName = $reservation.Name\n    macAddress = $reservation.ClientId.ToString()\n    timestamp  = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Main Entry Point\n\ntry {\n  $job    = Read-JobFromStdin\n  $Params = $job.params\n\n  # Event plugin STDIN: cwd and input are top-level properties\n  $Cwd = if ($job.PSObject.Properties.Name -contains 'cwd') { $job.cwd } else { $null }\n  if ($Cwd -and (Test-Path $Cwd -PathType Container)) { Set-Location $Cwd }\n\n  # Resolve job input from the previous workflow step\n  $JobInput = $null\n  if ($job.PSObject.Properties.Name -contains 'input') {\n    $JobInput = $job.input\n  }\n\n  Write-XYProgress 0.02 'Initializing Windows DHCP plugin...'\n\n  # Verify DhcpServer module\n  Assert-DhcpServerModule\n\n  # Dispatch to the selected tool\n  $tool = (Get-Param $Params 'tool' '').ToLower()\n\n  $result = switch ($tool) {\n    'listscopes'          { Invoke-ListScopes          -Params $Params -JobInput $JobInput }\n    'listleases'          { Invoke-ListLeases          -Params $Params -JobInput $JobInput }\n    'listleasesperscope'  { Invoke-ListLeasesPerScope  -Params $Params -JobInput $JobInput }\n    'addreservation'      { Invoke-AddReservation      -Params $Params -JobInput $JobInput }\n    'updatereservation'   { Invoke-UpdateReservation   -Params $Params -JobInput $JobInput }\n    'removereservation'   { Invoke-RemoveReservation   -Params $Params -JobInput $JobInput }\n    default               { throw \"Unknown tool: '$tool'. Expected: listScopes, listLeases, listLeasesPerScope, addReservation, updateReservation, removeReservation\" }\n  }\n\n  # Collect generated files (from list tools)\n  $filesArray = @()\n  if ($result.PSObject.Properties['generatedFiles'] -and $result.generatedFiles) {\n    $filesArray = @($result.generatedFiles)\n  }\n\n  Write-XYSuccess -Data $result -Files $filesArray -Description $(switch ($tool) {\n    'listscopes'          { \"Found $($result.count) DHCP scope(s)\" }\n    'listleases'          { \"Found $($result.count) DHCP lease(s)\" }\n    'listleasesperscope'  { \"Found $($result.count) lease(s) in scope $($result.scopeId)\" }\n    'addreservation'      { \"Created reservation: $($result.ipAddress) for $($result.clientName) in scope $($result.scopeId)\" }\n    'updatereservation'   { \"Updated MAC address: $($result.ipAddress) (Old: $($result.oldMacAddress) -> New: $($result.newMacAddress))\" }\n    'removereservation'   { \"Removed reservation: $($result.ipAddress) from scope $($result.scopeId)\" }\n  })\n  exit 0\n}\ncatch {\n  Write-XYError -Code 1 -Description $_.Exception.Message\n  exit 1\n}\n\n#endregion"
+			}
+		}
+	]
+}

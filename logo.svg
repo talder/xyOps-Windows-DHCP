@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8E2DE2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4A00E0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="512" height="512" fill="url(#bgGrad)" rx="80"/>
+
+  <!-- Title text -->
+  <text x="256" y="110" font-family="Arial, sans-serif" font-size="88" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Windows</text>
+
+  <!-- Hexagon outer (semi-transparent) -->
+  <polygon points="256,130 360,190 360,310 256,370 152,310 152,190" fill="white" opacity="0.15" stroke="white" stroke-width="3"/>
+  <!-- Hexagon inner (white fill) -->
+  <polygon points="256,150 340,200 340,300 256,350 172,300 172,200" fill="white" opacity="0.9"/>
+
+  <!-- Network diagram icon centered in hexagon -->
+  <g transform="translate(256, 250)">
+    <!-- Central server/node -->
+    <rect x="-20" y="-25" width="40" height="50" rx="4" fill="#7c4dff" stroke="#9575cd" stroke-width="2"/>
+    <line x1="-15" y1="-15" x2="15" y2="-15" stroke="#b388ff" stroke-width="2"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke="#b388ff" stroke-width="2"/>
+    <line x1="-15" y1="15" x2="15" y2="15" stroke="#b388ff" stroke-width="2"/>
+    <circle cx="-10" cy="-20" r="2" fill="#b388ff"/>
+    <circle cx="0" cy="-20" r="2" fill="#b388ff"/>
+    <circle cx="10" cy="-20" r="2" fill="#9575cd"/>
+    
+    <!-- Top node -->
+    <circle cx="0" cy="-65" r="12" fill="#9575cd" stroke="#7c4dff" stroke-width="2"/>
+    <rect x="-5" y="-68" width="10" height="6" rx="1" fill="#b388ff"/>
+    <line x1="0" y1="-25" x2="0" y2="-53" stroke="#9575cd" stroke-width="2"/>
+    
+    <!-- Bottom left node -->
+    <circle cx="-50" cy="45" r="12" fill="#9575cd" stroke="#7c4dff" stroke-width="2"/>
+    <rect x="-55" y="42" width="10" height="6" rx="1" fill="#b388ff"/>
+    <line x1="-15" y1="20" x2="-42" y2="37" stroke="#9575cd" stroke-width="2"/>
+    
+    <!-- Bottom right node -->
+    <circle cx="50" cy="45" r="12" fill="#9575cd" stroke="#7c4dff" stroke-width="2"/>
+    <rect x="45" y="42" width="10" height="6" rx="1" fill="#b388ff"/>
+    <line x1="15" y1="20" x2="42" y2="37" stroke="#9575cd" stroke-width="2"/>
+    
+    <!-- Left node -->
+    <circle cx="-55" cy="-10" r="12" fill="#9575cd" stroke="#7c4dff" stroke-width="2"/>
+    <rect x="-60" y="-13" width="10" height="6" rx="1" fill="#b388ff"/>
+    <line x1="-20" y1="-10" x2="-43" y2="-10" stroke="#9575cd" stroke-width="2"/>
+    
+    <!-- Right node -->
+    <circle cx="55" cy="-10" r="12" fill="#9575cd" stroke="#7c4dff" stroke-width="2"/>
+    <rect x="50" y="-13" width="10" height="6" rx="1" fill="#b388ff"/>
+    <line x1="20" y1="-10" x2="43" y2="-10" stroke="#9575cd" stroke-width="2"/>
+  </g>
+
+  <!-- Subtitle text -->
+  <text x="256" y="440" font-family="Arial, sans-serif" font-size="88" fill="#ffffff" text-anchor="middle" font-weight="bold" letter-spacing="2">DHCP</text>
+  <text x="256" y="470" font-family="Arial, sans-serif" font-size="16" fill="#b388ff" text-anchor="middle" letter-spacing="4">xyOps Plugin</text>
+</svg>
